@@ -1,0 +1,44 @@
+# Xiaomi MiMo 100T application data — MiMo-MMEval project.
+# All submitted content is in ENGLISH.
+
+email: xrapz1767@gmail.com
+
+tools:
+  - Claude Code
+  - Cursor
+  - Cline
+
+models:
+  - Claude 系列
+  - GPT 系列
+  - MiMo 系列
+
+project_description: |
+  MiMo-MMEval is an open-source multimodal evaluation harness for Xiaomi
+  MiMo's vision-language models. Repository: github.com/FlipZ3ro/mimo-mmeval.
+
+  Pain point: open multimodal evaluation tooling is fragmented — different
+  scoring conventions across forks, no central leaderboard, and most
+  harnesses cannot ingest an OpenAI-compatible vision endpoint cleanly. A
+  reproducible MiMo entry on DocVQA, ChartQA, MMMU, and MathVista is the
+  fastest way to establish credibility for mimo-v2-omni against GPT-4V and
+  Gemini.
+
+  Core logic flow:
+  (1) Task layer loads canonical HuggingFace datasets with original splits.
+  (2) Runner batches image+question pairs to mimo-v2-omni via the
+  OpenAI-compatible chat-completions endpoint with base64 data URLs.
+  (3) Scorers apply the canonical metric per task: ANLS for DocVQA, relaxed
+  accuracy for ChartQA, exact match for MMMU and MathVista. Long
+  chain-of-thought is preserved in the response and used for MathVista
+  answer extraction.
+  (4) Results JSON includes per-sample predictions and a reproducible
+  config block.
+
+  Token plan: ~24M (DocVQA) + ~12M (ChartQA) + ~60M (MMMU) + ~5M
+  (MathVista) = ~100M tokens per full pass. Plan: 5 passes for ablations
+  and prompt tuning over 8 weeks = ~500M tokens.
+
+github_or_demo_url: https://github.com/FlipZ3ro/mimo-mmeval
+
+upload_files: []

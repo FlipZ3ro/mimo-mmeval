@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mimo-mmeval"
+version = "0.1.0"
+description = "Open multimodal evaluation harness for Xiaomi MiMo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "MiMo-MMEval contributors" }]
+keywords = ["llm", "multimodal", "evaluation", "mimo", "chartqa", "docvqa", "mmmu", "mathvista"]
+dependencies = [
+    "openai>=1.30",
+    "rich>=13.7",
+    "tenacity>=8.2",
+    "python-dotenv>=1.0",
+    "datasets>=2.18",
+    "Pillow>=10.3",
+    "rapidfuzz>=3.6",
+]
+
+[project.scripts]
+mmeval = "mmeval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
